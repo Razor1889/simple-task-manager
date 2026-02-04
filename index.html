@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Business Task Manager</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Business Task Manager</h1>
+            <div id="stats" class="stats-bar"></div>
+        </header>
+
+        <div class="controls">
+            <div class="buttons">
+                <button onclick="showModal('customerModal')">Add Customer</button>
+                <button onclick="showModal('taskModal')">Add Task</button>
+            </div>
+            <div class="filters">
+                <input type="text" id="searchInput" placeholder="Search tasks...">
+                <select id="statusFilter" onchange="applyFilters()">
+                    <option value="all">All Status</option>
+                    <option value="to-do">To Do</option>
+                    <option value="in-progress">In Progress</option>
+                    <option value="completed">Completed</option>
+                </select>
+                <select id="priorityFilter" onchange="applyFilters()">
+                    <option value="all">All Priority</option>
+                    <option value="low">Low</option>
+                    <option value="medium">Medium</option>
+                    <option value="high">High</option>
+                </select>
+                <select id="customerFilter" onchange="applyFilters()">
+                    <option value="all">All Customers</option>
+                </select>
+            </div>
+        </div>
+
+        <div id="tasksList" class="tasks-container"></div>
+    </div>
+
+    <div id="customerModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="hideModal('customerModal')">&times;</span>
+            <h2>Add Customer</h2>
+            <form id="customerForm">
+                <input type="text" id="customerName" placeholder="Customer Name" required>
+                <input type="email" id="customerEmail" placeholder="Email" required>
+                <input type="tel" id="customerPhone" placeholder="Phone">
+                <button type="submit">Add Customer</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="taskModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="hideModal('taskModal')">&times;</span>
+            <h2>Add Task</h2>
+            <form id="taskForm">
+                <input type="text" id="taskTitle" placeholder="Task Title" required>
+                <textarea id="taskDescription" placeholder="Description" rows="3"></textarea>
+                <select id="taskCustomer" required>
+                    <option value="">Select Customer</option>
+                </select>
+                <select id="taskPriority">
+                    <option value="low">Low Priority</option>
+                    <option value="medium">Medium Priority</option>
+                    <option value="high">High Priority</option>
+                </select>
+                <button type="submit">Add Task</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
